@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrola 98</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--desk:#008080;--win:#c0c0c0;--hi:#fff;--lo:#808080;--dk:#0a0a0a;--pink:#ff2fa8;--cyan:#00e5ff;--sun:#ffe14d;--lime:#b6ff00;--ink:#111}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:16px/1.5 Tahoma,Verdana,"Segoe UI",sans-serif;overflow-x:clip;background:var(--desk)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#ffffff70 1px,transparent 1.6px) 0 0/26px 26px,radial-gradient(#ff2fa880 1.4px,transparent 2px) 13px 13px/52px 52px,linear-gradient(160deg,#008080,#006a78 60%,#05505e)}
+body.rave::before{animation:hue 2.4s linear infinite}@keyframes hue{to{filter:hue-rotate(360deg) saturate(1.6)}}
+.win{background:var(--win);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--lo),inset 1px 1px #dfdfdf,6px 6px 0 #0005;padding:3px}
+.bar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;font-size:14px;padding:3px 4px 3px 8px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.bar i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:16px;margin-left:2px;background:var(--win);color:#000;font-size:11px;line-height:1;border:1px solid;border-color:#fff #000 #000 #fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:700 14px Tahoma,Verdana,sans-serif;color:#000;background:var(--win);min-height:44px;padding:6px 14px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--lo);cursor:pointer}
+.btn:active,.btn[aria-pressed=true]{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px var(--lo);background:#b3b3b3}
+:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ticker-top{background:#000;color:var(--lime);font:22px/1 VT323,monospace;overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--pink);padding:6px 0}
+.ticker-top span,.ticker span{display:inline-block;padding-left:100%;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+header{text-align:center;padding:26px 0 10px}
+.logo{font:clamp(52px,11vw,124px)/.95 Bungee,Impact,sans-serif;margin:0;letter-spacing:.01em;background:linear-gradient(180deg,#fff 0 30%,var(--sun) 42%,var(--pink) 60%,#7a1cff 78%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 #000) drop-shadow(6px 6px 0 #000a);transform:rotate(-3deg) skewX(-6deg);display:inline-block}
+.tag{display:inline-block;margin:14px 0 0;background:var(--sun);color:#000;font:700 15px Tahoma,sans-serif;padding:4px 12px;border:2px solid #000;transform:rotate(1.5deg);box-shadow:4px 4px 0 #000}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+nav a{text-decoration:none}
+.blink{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+</style>
+<div class="ticker-top" aria-hidden="true"><span>*** BEM-VINDO À VITROLA 98 *** ESCOLHA UM DISCO, SOLTE NA VITROLA E AUMENTA O SOM *** ARRASTE O VINIL PRA FAZER SCRATCH *** ASSINE O LIVRO DE VISITAS *** SITE OTIMIZADO PARA 800x600 ***</span></div>
+<header class="wrap">
+  <h1 class="logo">Vitrola 98</h1><br>
+  <p class="tag">A loja de discos mais radical da internet discada <span class="blink">●</span> NOVO!</p>
+  <nav><a class="btn" href="#vitrola">Vitrola</a><a class="btn" href="#estante">Estante de discos</a><a class="btn" href="#livro">Livro de visitas</a><button class="btn" id="rave" aria-pressed="false">Modo rave</button></nav>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.deck-in{background:radial-gradient(120% 80% at 50% 0,#7a1cff 0,#2a0a52 55%,#12022a);padding:16px;position:relative}
+.deck-in.over{outline:4px dashed var(--sun);outline-offset:-8px}
+#tt{display:block;width:100%;height:auto;touch-action:pan-y pinch-zoom;filter:drop-shadow(0 16px 18px #000a)}
+#rec{transition:opacity .3s}#sheen{transition:opacity .3s}#knob{transition:transform .4s}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 6px 6px}
+.ctl label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-left:auto}
+.ctl input[type=range]{width:130px;accent-color:#000080;height:44px}
+.hint{margin:4px 6px 8px;font-size:14px;background:#ffffe1;border:1px solid #000;padding:6px 10px}
+.lcd{background:#0b0f0a;color:#3dff6e;font:22px/1.1 VT323,monospace;padding:10px 12px;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);margin:6px}
+.lcd-top,.lcd-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#ltime{font-size:46px;line-height:1;color:#7dff9b;text-shadow:0 0 8px #3dff6e88}
+.ticker{overflow:hidden;white-space:nowrap;margin:6px 0;color:var(--sun)}
+.lcd-meta{font-size:18px;color:#1fbf4f}
+#viz{display:block;width:100%;height:130px;margin-top:8px;background:#050805}
+.now{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 8px 10px}
+.now .mini{aspect-ratio:1;background:#808080;border:2px solid #000;box-shadow:3px 3px 0 #0006}
+.now .mini svg{display:block;width:100%;height:100%}
+.now b{display:block;font-size:18px;line-height:1.2}
+.now span{display:block;font-size:14px}
+.now p{margin:6px 0 0;font-size:14px}
+.side{display:grid;gap:22px}
+.hits{list-style:none;margin:6px;padding:0;background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.hits button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 10px;border:0;border-bottom:1px dotted #999;background:none;font:14px Tahoma,sans-serif;text-align:left;cursor:pointer}
+.hits button:hover,.hits button.on{background:#000080;color:#fff}
+.hits .n{font:26px/1 VT323,monospace;color:var(--pink)}
+.hits .m{font:13px VT323,monospace;font-size:18px}
+</style>
+<main class="wrap">
+<div class="stage">
+  <section class="win" id="vitrola" aria-label="Vitrola">
+    <div class="bar"><span>vitrola.exe</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="deck-in" id="deck">
+      <svg id="tt" viewBox="0 0 400 300" role="img" aria-label="Vitrola de vinil">
+        <defs>
+          <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5d65"/><stop offset="1" stop-color="#2b2d32"/></linearGradient>
+          <linearGradient id="si" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#9da3ab"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient>
+          <clipPath id="labClip"><circle cx="148" cy="150" r="40"/></clipPath>
+          <filter id="gl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter>
+        </defs>
+        <rect x="4" y="4" width="392" height="292" rx="14" fill="url(#pl)" stroke="#111" stroke-width="2"/>
+        <rect x="12" y="9" width="376" height="3" rx="1.5" fill="#fff" opacity=".18"/>
+        <text x="16" y="26" font-family="Bungee,Impact,sans-serif" font-size="10" fill="#ff2fa8">VITROLA 98</text>
+        <circle cx="148" cy="150" r="133" fill="#141519"/>
+        <g id="spin">
+          <circle cx="148" cy="150" r="130" fill="url(#si)"/>
+          <circle cx="148" cy="150" r="124" fill="#232428"/>
+          <g id="dots"></g>
+          <circle cx="148" cy="150" r="104" fill="none" stroke="#2e2f35" stroke-width="8"/>
+          <circle cx="148" cy="150" r="74" fill="none" stroke="#2e2f35" stroke-width="8"/>
+          <g id="rec" style="opacity:0">
+            <circle id="recHit" cx="148" cy="150" r="120" fill="#0c0c0d"/>
+            <g id="grv" fill="none"></g>
+            <path d="M148 35A115 115 0 0 1 228 67" stroke="#45454c" stroke-width="2" fill="none"/>
+            <circle id="labC" cx="148" cy="150" r="40" fill="#ff2fa8"/>
+            <circle id="labR" cx="148" cy="150" r="36" fill="none" stroke="#00e5ff" stroke-width="2"/>
+            <image id="labImg" x="108" y="110" width="80" height="80" preserveAspectRatio="xMidYMid slice" clip-path="url(#labClip)" style="display:none"/>
+            <text id="labT" x="148" y="143" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="8.5"></text>
+            <text id="labA" x="148" y="166" text-anchor="middle" font-family="Tahoma,sans-serif" font-size="6.5" font-weight="700"></text>
+            <text id="labS" x="148" y="178" text-anchor="middle" font-family="Tahoma,sans-serif" font-size="5">LADO A</text>
+          </g>
+          <circle cx="148" cy="150" r="3.5" fill="url(#si)" stroke="#555" stroke-width=".5"/>
+        </g>
+        <g id="sheen" style="opacity:0" fill="#fff" fill-opacity=".07" pointer-events="none">
+          <path d="M148 150L37.1 109.6A118 118 0 0 1 64.6 66.6Z"/><path d="M148 150L258.9 190.4A118 118 0 0 1 231.4 233.4Z"/>
+        </g>
+        <circle id="lampG" cx="26" cy="236" r="9" fill="#ff3b30" filter="url(#gl)" opacity="0"/>
+        <circle id="lamp" cx="26" cy="236" r="5" fill="#5a1a17" stroke="#111"/>
+        <rect x="12" y="256" width="52" height="26" rx="3" fill="#1d1e22" stroke="#6a6d75"/>
+        <text x="38" y="272" text-anchor="middle" font-size="7" fill="#ddd" font-family="Tahoma,sans-serif" font-weight="700">START·STOP</text>
+        <text x="206" y="292" text-anchor="middle" font-size="6" fill="#9aa" font-family="Tahoma,sans-serif" letter-spacing="1">QUARTZ DIRECT DRIVE</text>
+        <g font-family="Tahoma,sans-serif" font-size="7" fill="#ccc" text-anchor="middle">
+          <rect x="290" y="268" width="22" height="16" rx="2" fill="#1d1e22" stroke="#6a6d75"/><text x="301" y="279">33</text>
+          <rect x="316" y="268" width="22" height="16" rx="2" fill="#1d1e22" stroke="#6a6d75"/><text x="327" y="279">45</text>
+        </g>
+        <circle id="led33" cx="301" cy="262" r="2.2" fill="#ff3b30"/><circle id="led45" cx="327" cy="262" r="2.2" fill="#333"/>
+        <text x="368" y="112" text-anchor="middle" font-size="6" fill="#bbb" font-family="Tahoma,sans-serif">PITCH</text>
+        <rect x="364" y="120" width="8" height="140" rx="4" fill="#141519"/>
+        <g stroke="#777" stroke-width=".8"><line x1="352" x2="358" y1="130" y2="130"/><line x1="352" x2="358" y1="160" y2="160"/><line x1="350" x2="358" y1="190" y2="190"/><line x1="352" x2="358" y1="220" y2="220"/><line x1="352" x2="358" y1="250" y2="250"/></g>
+        <rect id="knob" x="356" y="184" width="24" height="12" rx="2" fill="url(#si)" stroke="#555"/>
+        <circle cx="332" cy="42" r="24" fill="#1d1e22" stroke="#555"/>
+        <circle cx="332" cy="42" r="15" fill="url(#si)"/>
+        <circle cx="348" cy="238" r="5" fill="#1d1e22" stroke="#6a6d75"/>
+        <g id="arm">
+          <rect x="325" y="5" width="14" height="20" rx="3" fill="url(#si)" stroke="#555"/>
+          <line x1="332" y1="20" x2="332" y2="222" stroke="#d7dbe0" stroke-width="6" stroke-linecap="round"/>
+          <line x1="330.5" y1="24" x2="330.5" y2="218" stroke="#fff" stroke-width="1.2" opacity=".7"/>
+          <path d="M332 220L336 232" stroke="#d7dbe0" stroke-width="5" stroke-linecap="round"/>
+          <rect x="328" y="230" width="14" height="24" rx="2" fill="#2a2b30" stroke="#999"/>
+          <rect x="333" y="252" width="4" height="4" fill="#ff2fa8"/>
+          <circle cx="332" cy="42" r="6" fill="#444"/>
+        </g>
+      </svg>
+      <div class="ctl">
+        <button class="btn" id="bStart">▸ START</button>
+        <button class="btn" id="b33" aria-pressed="true">33⅓</button>
+        <button class="btn" id="b45" aria-pressed="false">45</button>
+        <button class="btn" id="bEject">⏏ Ejetar</button>
+        <label style="color:#fff">Volume <input type="range" id="vol" min="0" max="100" value="80"></label>
+      </div>
+    </div>
+    <p class="hint" id="hint">Clique num disco da estante (ou arraste ele até a vitrola). Também dá pra soltar um arquivo de música aqui. Com o disco no prato, arraste o vinil com o mouse ou o dedo pra fazer scratch.</p>
+  </section>
+
+  <div class="side">
+  <section class="win" aria-label="Tocando agora">
+    <div class="bar"><span>DiscAmp 2.91 · tocando agora</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="lcd">
+      <div class="lcd-top"><span id="ltime">00:00</span><span id="lstat">PARADO</span></div>
+      <div class="ticker"><span id="lscroll">*** ESCOLHA UM DISCO NA ESTANTE ***</span></div>
+      <div class="lcd-meta"><span id="lbpm">--- BPM</span><span id="lsrc">44 kHz ESTÉREO</span><span id="lrpm">33⅓ RPM</span></div>
+      <canvas id="viz"></canvas>
+    </div>
+    <div class="now">
+      <div class="mini" id="nowCover"></div>
+      <div><b id="nowT">Nenhum disco</b><span id="nowA">a vitrola está esperando</span><p id="nowN">Escolha um disco na estante. Cada um tem uma faixa original, tocada por um sintetizador aqui mesmo no navegador.</p></div>
+    </div>
+  </section>
+  <section class="win" aria-label="Paradas da semana">
+    <div class="bar"><span>paradas_da_semana.exe</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <ol class="hits" id="hits"></ol>
+  </section>
+  </div>
+</div>
+
+<style>
+.shelf{margin-top:26px}
+.wood{background:repeating-linear-gradient(90deg,#00000012 0 2px,transparent 2px 9px),linear-gradient(180deg,#8a4b22,#5e2f12);padding:18px 18px 6px;overflow:clip;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);margin:6px}
+.auth[hidden]{display:none}
+.auth{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:8px 10px;background:#000a;color:#fff;font-weight:700;border:2px solid var(--sun)}
+.note{margin:0 0 14px;color:#fff3dc;font-size:14px;text-shadow:1px 1px 0 #000}
+.sleeves{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 24px}
+.slv{position:relative;padding-bottom:16px;border-bottom:10px solid #3b1c08;box-shadow:0 10px 0 -6px #0004}
+.sl-btn{display:block;width:100%;aspect-ratio:1;position:relative;border:0;padding:0;background:none;cursor:grab;z-index:1}
+.sl-btn:hover{z-index:3}
+.cv{position:absolute;inset:0;z-index:1;box-shadow:4px 5px 0 #0007;transition:transform .2s}
+.cv svg{display:block;width:100%;height:100%}
+.sl-btn:hover .cv{transform:translateY(-4px) rotate(-1.5deg)}
+.disc{position:absolute;inset:5%;border-radius:50%;z-index:0;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .3s;background:radial-gradient(circle closest-side,#ddd 0 3%,var(--c1) 3% 30%,var(--c2) 30% 33%,#0c0c0d 33% 99%,transparent 100%),repeating-radial-gradient(circle,#111 0 2px,#202024 2px 3px);box-shadow:0 2px 6px #0008}
+.sl-btn:hover .disc,.sl-btn:focus-visible .disc{transform:translateX(36%) rotate(60deg)}
+.slv.on .disc{opacity:0}
+.slv.on::after{content:"na vitrola";position:absolute;top:-8px;right:-6px;z-index:4;background:var(--sun);border:2px solid #000;font:700 12px Tahoma,sans-serif;padding:2px 8px;transform:rotate(8deg)}
+.sl-info{color:#fff3dc;text-shadow:1px 1px 0 #000;margin-top:10px;font-size:14px;line-height:1.35}
+.sl-info b{display:block;font-size:16px;color:#fff}
+.sl-info .g{color:var(--sun)}
+.sl-info .f{color:var(--cyan);overflow-wrap:anywhere}
+.mp3{margin-top:8px;width:100%;font-size:13px;padding:4px 8px}
+.sl-row{display:flex;gap:6px}.sl-row .mp3{flex:1;padding:4px}
+.cv img,.now .mini img{display:block;width:100%;height:100%;object-fit:cover}
+</style>
+<section class="win shelf" id="estante" aria-label="Estante de discos">
+  <div class="bar"><span>estante_de_discos.exe · <span id="shelfN">7</span> objeto(s)</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+  <div class="wood">
+    <div class="auth" id="auth" hidden><span id="authTxt"></span><button class="btn" id="authBtn">Entrar / Criar conta</button></div>
+    <div class="tabs" id="tabs"></div>
+    <p class="note" id="shelfNote">Clique em "Adicionar discos" e escolha seus MP3s (pode ser vários de uma vez). Com uma classe aberta, os discos novos já entram nela.</p>
+    <div class="sleeves" id="sleeves"></div>
+  </div>
+</section>
+
+<style>
+.low{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;margin:26px auto 0;align-items:start}
+@media(max-width:900px){.low{grid-template-columns:minmax(0,1fr)}}
+.pad{padding:12px}
+.gb form{display:grid;gap:8px}
+.gb input,.gb textarea{font:16px Tahoma,sans-serif;padding:8px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#fff;width:100%}
+.gb textarea{min-height:76px;resize:vertical}
+.ent{background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);margin-top:12px;max-height:340px;overflow:auto}
+.ent article{padding:10px 12px;border-bottom:1px dashed #999}
+.ent article b{color:#000080}.ent article small{color:#555;margin-left:6px}
+.ent article p{margin:4px 0 0;font-family:"Comic Sans MS","Chalkboard SE",cursive}
+.small{font-size:13px;color:#333;margin:8px 0 0}
+.odo{display:flex;gap:3px;margin:6px 0 4px}
+.odo span{background:#000;color:#ff3b30;font:34px/1 VT323,monospace;padding:4px 8px;border:2px solid #555}
+.uc{margin:14px 0;background:repeating-linear-gradient(-45deg,#ffd400 0 16px,#111 16px 32px);padding:10px}
+.uc b{display:block;background:#ffd400;border:2px solid #000;text-align:center;font:15px/1.3 Bungee,Impact,sans-serif;padding:8px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badges span{width:88px;height:31px;display:grid;place-items:center;font:700 10px/1.1 Tahoma,sans-serif;text-align:center;border:1px solid #000;padding:2px}
+.ring{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-weight:700;font-size:14px}
+footer{text-align:center;color:#fff;font-size:14px;padding:26px 16px 40px;text-shadow:1px 1px 0 #000}
+footer b{font-family:VT323,monospace;font-size:22px;color:var(--sun)}
+</style>
+<div class="low">
+  <section class="win gb" id="livro" aria-label="Livro de visitas">
+    <div class="bar"><span>livro_de_visitas.exe</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="pad">
+      <form id="gbf">
+        <input id="gb-name" maxlength="40" placeholder="Seu apelido (ex: xXx_Roqueira_xXx)" aria-label="Apelido" required>
+        <textarea id="gb-msg" maxlength="300" placeholder="Deixe seu recado!!!" aria-label="Recado" required></textarea>
+        <button class="btn" type="submit">Assinar o livro</button>
+      </form>
+      <div class="ent" id="ent"></div>
+      <p class="small" id="gbNote">Os três últimos recados são de exemplo. Os seus ficam salvos só neste navegador.</p>
+    </div>
+  </section>
+  <section class="win" aria-label="Cantinho 90s">
+    <div class="bar"><span>cantinho.exe</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="pad">
+      <b>Suas visitas a este site:</b>
+      <div class="odo" id="odo"></div>
+      <p class="small">Contado neste navegador.</p>
+      <div class="uc"><b>Site sempre em construção</b></div>
+      <div class="badges" aria-hidden="true">
+        <span style="background:#000;color:var(--lime)">100% HTML</span>
+        <span style="background:var(--pink);color:#fff">VIVA O MIDI</span>
+        <span style="background:#000080;color:#fff">CONEXÃO 56K</span>
+        <span style="background:var(--sun)">800 x 600</span>
+      </div>
+      <div class="ring"><a class="btn" href="#vitrola">« anterior</a><span>WebRing dos Vinis</span><a class="btn" href="#estante">próximo »</a></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer>Melhor visualizado em 800×600 com o volume no talo.<br><b>© 1998 VITROLA 98</b> · nenhum disquete foi ferido na produção deste site</footer>
+<input type="file" id="fileIn" accept="audio/*" hidden>
+<input type="file" id="coverIn" accept="image/*" hidden>
+<style>
+.ov{position:fixed;inset:0;z-index:80;background:#0008;display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.ed{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto}
+.ed form{padding:12px;display:grid;gap:10px}
+.ed label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.ed input[type=text],.ed input[type=email],.ed input[type=password]{font:16px Tahoma,sans-serif;padding:8px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#fff;width:100%}
+.ed .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
+.ed .pv{aspect-ratio:1;border:2px solid #000;background:#808080}
+.ed .pv img,.ed .pv svg{display:block;width:100%;height:100%;object-fit:cover}
+.ed .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.ed .tip{font-size:13px;margin:0;color:#333}
+.ed select{font:16px Tahoma,sans-serif;padding:8px;min-height:44px;background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.res{display:grid;gap:6px;background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:6px;max-height:300px;overflow:auto}
+.res:empty{display:none}
+.res .it{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;padding:4px;border-bottom:1px dotted #999}
+.res .it img{width:52px;height:52px;object-fit:cover;border:1px solid #000;background:#ccc}
+.res .it b{display:block;font-size:14px;line-height:1.25}.res .it span{font-size:13px;color:#333}
+.res .it .bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.res .it .bt .btn{min-height:32px;padding:2px 8px;font-size:12px}
+.res p{margin:4px;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;align-items:center}
+.tabs .btn{min-height:40px;padding:4px 12px;font-size:14px}
+.tabs .btn[aria-pressed=true]{background:#000080;color:#fff}
+.tabs .sp{flex:1}
+.tabs .mini{background:none;border:0;box-shadow:none;color:var(--sun);text-decoration:underline;padding:4px 6px;min-height:40px;font:700 13px Tahoma,sans-serif;cursor:pointer}
+</style>
+<div class="ov" id="lgOv" hidden>
+  <section class="win ed" role="dialog" aria-modal="true" aria-labelledby="lgTitle">
+    <div class="bar"><span id="lgTitle">login.exe</span><button class="btn" id="lgX" style="min-height:24px;padding:0 8px" aria-label="Fechar">×</button></div>
+    <form id="lgF" novalidate>
+      <div class="acts" id="lgTabs" style="justify-content:flex-start"><button class="btn" type="button" id="lgTabIn" aria-pressed="true">Entrar</button><button class="btn" type="button" id="lgTabUp" aria-pressed="false">Criar conta</button></div>
+      <div id="lgGw" style="display:grid;gap:6px"><button class="btn" type="button" id="lgGoogle">Entrar com Google</button><p class="tip" style="text-align:center">ou com e-mail e senha</p></div>
+      <label id="lgEw">E-mail<input type="email" id="lg-e" autocomplete="email"></label>
+      <label>Senha<input type="password" id="lg-p" autocomplete="current-password"></label>
+      <label id="lgP2w" hidden>Repita a senha<input type="password" id="lg-p2" autocomplete="new-password"></label>
+      <p class="tip" id="lgMsg" aria-live="polite" style="font-size:14px;color:#000080;font-weight:700"></p>
+      <div class="acts"><button class="btn" type="button" id="lgForgot" style="margin-right:auto">Esqueci a senha</button><button class="btn" type="submit" id="lgGo"><b>Entrar</b></button></div>
+    </form>
+  </section>
+</div>
+<div class="ov" id="askOv" hidden>
+  <section class="win ed" role="dialog" aria-modal="true" aria-labelledby="askT">
+    <div class="bar"><span id="askT">classe.exe</span></div>
+    <form id="askF">
+      <p id="askP" style="margin:0"></p>
+      <input type="text" id="ask-v" maxlength="40" aria-labelledby="askP">
+      <div class="acts"><button class="btn" type="button" id="askNo">Cancelar</button><button class="btn" type="submit" id="askOk"><b>OK</b></button></div>
+    </form>
+  </section>
+</div>
+<div class="ov" id="edOv" hidden>
+  <section class="win ed" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+    <div class="bar"><span id="edTitle">editar_disco.exe</span><button class="btn" id="edX" style="min-height:24px;padding:0 8px" aria-label="Fechar">×</button></div>
+    <form id="edF">
+      <div class="row"><div class="pv" id="edPv"></div><div style="display:grid;gap:8px"><button class="btn" type="button" id="edCov">Escolher capa</button><button class="btn" type="button" id="edNoCov">Tirar capa</button></div></div>
+      <p class="tip">Dica: salve a imagem da capa do álbum no computador e escolha ela aqui.</p>
+      <div class="find"><label>Música<input type="text" id="ed-t" maxlength="80" required></label><button class="btn" type="button" id="edFind">Buscar dados</button></div>
+      <div class="res" id="edRes" aria-live="polite"></div>
+      <label>Artista<input type="text" id="ed-a" maxlength="60"></label>
+      <label>Álbum<input type="text" id="ed-al" maxlength="60"></label>
+      <label>Ano<input type="text" id="ed-y" maxlength="4" inputmode="numeric"></label>
+      <label>Classe<select id="ed-cat"></select></label>
+      <div class="acts"><button class="btn" type="button" id="edDel">Remover da estante</button><button class="btn" type="submit"><b>Salvar</b></button></div>
+    </form>
+  </section>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
