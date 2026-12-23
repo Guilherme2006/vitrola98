@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vitrola 98</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000080">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=VT323&display=swap" rel="stylesheet">
@@ -23,6 +27,49 @@ body.rave::before{animation:hue 2.4s linear infinite}@keyframes hue{to{filter:hu
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* temas */
+body[data-skin=neon]::before{background:repeating-linear-gradient(0deg,#ff2fa833 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#00e5ff33 0 1px,transparent 1px 40px),linear-gradient(180deg,#0a0014,#22003d)}
+body[data-skin=neon] .bar{background:linear-gradient(90deg,#ff2fa8,#7a1cff)}
+body[data-skin=w98]::before{background:#008080}
+body[data-skin=w98] .bar{background:#000080}
+body[data-skin=w98] .logo{background:linear-gradient(180deg,#fff,#c0c0c0);-webkit-background-clip:text;background-clip:text}
+body[data-skin=vapor]::before{background:radial-gradient(#ffffff88 1px,transparent 1.6px) 0 0/30px 30px,linear-gradient(180deg,#ff71ce,#b967ff 55%,#05c8a1)}
+body[data-skin=vapor] .bar{background:linear-gradient(90deg,#b967ff,#01cdfe)}
+/* transporte, barra de progresso, equalizador */
+.seekrow{display:flex;gap:10px;align-items:center;margin-top:8px}
+.seekrow input{flex:1;accent-color:#3dff6e;height:28px}
+.seekrow span{font-size:18px;color:#1fbf4f}
+.tr{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 6px}
+.tr .btn{flex:1 1 auto;min-height:40px;padding:4px 8px;font-size:13px}
+.eq{margin:0 6px 8px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#b8b8b8}
+.eq summary{cursor:pointer;font-weight:700;font-size:14px;padding:8px 10px;min-height:40px}
+.eqin{padding:4px 10px 10px;display:grid;gap:8px}
+.bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:#0b0f0a;padding:10px 6px;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+.bands label{display:grid;justify-items:center;gap:4px;color:#3dff6e;font:16px VT323,monospace}
+.bands input{writing-mode:vertical-lr;direction:rtl;height:110px;width:28px;accent-color:#3dff6e}
+.eqin select,.tools select,.tools input,.skinrow select{font:15px Tahoma,sans-serif;padding:6px;min-height:40px;background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+/* fitas, busca, espaço */
+.k7{position:relative;padding-left:30px!important}
+.k7::before{content:"";position:absolute;left:8px;top:50%;width:16px;height:10px;margin-top:-5px;border:2px solid currentColor;border-radius:2px;background:radial-gradient(circle at 30% 50%,currentColor 0 1.5px,transparent 2px),radial-gradient(circle at 70% 50%,currentColor 0 1.5px,transparent 2px)}
+.tlabel{color:#fff3dc;font-weight:700;font-size:14px;text-shadow:1px 1px 0 #000}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.tools input{flex:1 1 200px}
+.meter{display:flex;align-items:center;gap:8px;color:#fff3dc;font-size:13px;font-weight:700;text-shadow:1px 1px 0 #000}
+.mbar{width:120px;height:12px;background:#0008;border:1px solid #fff3dc}
+.mbar i{display:block;height:100%;width:0;background:var(--lime)}
+.meter.warn .mbar i{background:#ff3b30}
+#ed-fitas{display:flex;flex-wrap:wrap;gap:6px 14px}
+#ed-fitas label{display:flex;gap:6px;align-items:center;font-weight:400}
+.ed fieldset{border:2px groove #fff;padding:6px 10px 10px;margin:0}
+.ed legend{font-weight:700;font-size:14px;padding:0 4px}
+.lote .row2{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:6px 4px;border-bottom:1px dotted #999;font-size:14px}
+.lote .row2 small{display:block;color:#333}
+.lote .ok{color:#006400}.lote .no{color:#8b0000}
+#loteList{background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);max-height:320px;overflow:auto;padding:4px}
+#loteList:empty{display:none}
+.skinrow{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:700;font-size:14px}
+</style>
 </head>
 <body>
 
@@ -41,7 +88,7 @@ nav a{text-decoration:none}
 <header class="wrap">
   <h1 class="logo">Vitrola 98</h1><br>
   <p class="tag">A loja de discos mais radical da internet discada <span class="blink">●</span> NOVO!</p>
-  <nav><a class="btn" href="#vitrola">Vitrola</a><a class="btn" href="#estante">Estante de discos</a><a class="btn" href="#livro">Livro de visitas</a><button class="btn" id="rave" aria-pressed="false">Modo rave</button></nav>
+  <nav><a class="btn" href="#vitrola">Vitrola</a><a class="btn" href="#estante">Estante de discos</a><a class="btn" href="#livro">Livro de visitas</a><button class="btn" id="rave" aria-pressed="false">Modo rave</button><button class="btn" id="bInstall" hidden>Instalar app</button></nav>
 </header>
 
 <style>
@@ -157,8 +204,19 @@ nav a{text-decoration:none}
       <div class="lcd-top"><span id="ltime">00:00</span><span id="lstat">PARADO</span></div>
       <div class="ticker"><span id="lscroll">*** ESCOLHA UM DISCO NA ESTANTE ***</span></div>
       <div class="lcd-meta"><span id="lbpm">--- BPM</span><span id="lsrc">44 kHz ESTÉREO</span><span id="lrpm">33⅓ RPM</span></div>
+      <div class="seekrow"><input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled aria-label="Posição da música"><span id="ldur">--:--</span></div>
       <canvas id="viz"></canvas>
     </div>
+    <div class="tr">
+      <button class="btn" id="bPrev">◂◂ Anterior</button>
+      <button class="btn" id="bNext">Próxima ▸▸</button>
+      <button class="btn" id="bShuf" aria-pressed="false">Aleatório</button>
+      <button class="btn" id="bRep">Repetir: não</button>
+      <button class="btn" id="bFade" aria-pressed="false">Fade</button>
+    </div>
+    <details class="eq" id="eqBox"><summary>Equalizador</summary>
+      <div class="eqin"><div class="bands" id="bands"></div><label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px">Estilo <select id="eqPre"></select></label></div>
+    </details>
     <div class="now">
       <div class="mini" id="nowCover"></div>
       <div><b id="nowT">Nenhum disco</b><span id="nowA">a vitrola está esperando</span><p id="nowN">Escolha um disco na estante. Cada um tem uma faixa original, tocada por um sintetizador aqui mesmo no navegador.</p></div>
@@ -201,6 +259,19 @@ nav a{text-decoration:none}
   <div class="wood">
     <div class="auth" id="auth" hidden><span id="authTxt"></span><button class="btn" id="authBtn">Entrar / Criar conta</button></div>
     <div class="tabs" id="tabs"></div>
+    <div class="tabs" id="fitasBar"></div>
+    <div class="tools">
+      <input type="search" id="busca" placeholder="Buscar música, artista, álbum ou ano..." aria-label="Buscar na estante">
+      <select id="ordem" aria-label="Ordenar a estante">
+        <option value="antigos">Ordem: adicionados primeiro</option>
+        <option value="recentes">Ordem: mais recentes</option>
+        <option value="artista">Ordem: artista</option>
+        <option value="musica">Ordem: nome da música</option>
+        <option value="ano">Ordem: ano</option>
+      </select>
+      <button class="btn" id="bLote" hidden>Completar dados</button>
+      <span class="meter" id="espaco" hidden><span class="mbar"><i id="espacoBar"></i></span><span id="espacoTxt"></span></span>
+    </div>
     <p class="note" id="shelfNote">Clique em "Adicionar discos" e escolha seus MP3s (pode ser vários de uma vez). Com uma classe aberta, os discos novos já entram nela.</p>
     <div class="sleeves" id="sleeves"></div>
   </div>
@@ -255,11 +326,13 @@ footer b{font-family:VT323,monospace;font-size:22px;color:var(--sun)}
         <span style="background:var(--sun)">800 x 600</span>
       </div>
       <div class="ring"><a class="btn" href="#vitrola">« anterior</a><span>WebRing dos Vinis</span><a class="btn" href="#estante">próximo »</a></div>
+      <label class="skinrow">Tema do site <select id="skin"><option value="">Clássico</option><option value="neon">Noite neon</option><option value="w98">Windows 98</option><option value="vapor">Vaporwave</option></select></label>
+      <p class="small" id="iosTip" hidden>No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início" pra instalar a Vitrola 98 como app.</p>
     </div>
   </section>
 </div>
 </main>
-<footer>Melhor visualizado em 800×600 com o volume no talo.<br><b>© 1998 VITROLA 98</b> · nenhum disquete foi ferido na produção deste site</footer>
+<footer>Melhor visualizado em 800×600 com o volume no talo.<br><b>© 1998 VITROLA 98</b> · nenhum disquete foi ferido na produção deste site<br><a href="privacidade.html" style="color:#fff">Política de privacidade</a></footer>
 <input type="file" id="fileIn" accept="audio/*" hidden>
 <input type="file" id="coverIn" accept="image/*" hidden>
 <style>
@@ -303,6 +376,19 @@ footer b{font-family:VT323,monospace;font-size:22px;color:var(--sun)}
     </form>
   </section>
 </div>
+<div class="ov" id="loteOv" hidden>
+  <section class="win ed lote" role="dialog" aria-modal="true" aria-labelledby="loteT">
+    <div class="bar"><span id="loteT">completar_dados.exe</span><button class="btn" id="loteX" style="min-height:24px;padding:0 8px" aria-label="Fechar">×</button></div>
+    <form id="loteF">
+      <p class="tip" style="font-size:14px">Procura no iTunes o artista, o álbum e o ano dos discos que estão sem essas informações. Confira as sugestões e desmarque as erradas antes de aplicar.</p>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="loteNome" checked> Corrigir também o nome da música</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="loteCapa" checked> Trazer a capa para os discos sem capa</label>
+      <p class="tip" id="loteMsg" aria-live="polite" style="font-size:14px;color:#000080;font-weight:700"></p>
+      <div id="loteList"></div>
+      <div class="acts"><button class="btn" type="button" id="loteNo">Fechar</button><button class="btn" type="submit" id="loteGo" disabled><b>Aplicar marcados</b></button></div>
+    </form>
+  </section>
+</div>
 <div class="ov" id="askOv" hidden>
   <section class="win ed" role="dialog" aria-modal="true" aria-labelledby="askT">
     <div class="bar"><span id="askT">classe.exe</span></div>
@@ -325,6 +411,7 @@ footer b{font-family:VT323,monospace;font-size:22px;color:var(--sun)}
       <label>Álbum<input type="text" id="ed-al" maxlength="60"></label>
       <label>Ano<input type="text" id="ed-y" maxlength="4" inputmode="numeric"></label>
       <label>Classe<select id="ed-cat"></select></label>
+      <fieldset id="edFitasW"><legend>Nas fitas K7</legend><div id="ed-fitas"></div></fieldset>
       <div class="acts"><button class="btn" type="button" id="edDel">Remover da estante</button><button class="btn" type="submit"><b>Salvar</b></button></div>
     </form>
   </section>

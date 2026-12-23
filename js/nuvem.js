@@ -155,6 +155,46 @@ export const nuvem = {
     ok(await s.from('categorias').delete().eq('id', id));
   },
 
+  // ---- fitas K7 (playlists) ----
+  async fitas() {
+    const s = await carregar();
+    const rows = ok(await s.from('fitas').select('id,nome,faixas').order('criado'));
+    return rows.map(r => ({ id: r.id, nome: r.nome, faixas: r.faixas || [] }));
+  },
+  async addFita(nome) {
+    const s = await carregar();
+    const r = ok(await s.from('fitas').insert({ nome, faixas: [] }).select('id,nome,faixas').single());
+    return { id: r.id, nome: r.nome, faixas: r.faixas || [] };
+  },
+  async renameFita(id, nome) {
+    const s = await carregar();
+    ok(await s.from('fitas').update({ nome }).eq('id', id));
+  },
+  async setFaixas(id, faixas) {
+    const s = await carregar();
+    ok(await s.from('fitas').update({ faixas }).eq('id', id));
+  },
+  async delFita(id) {
+    const s = await carregar();
+    ok(await s.from('fitas').delete().eq('id', id));
+  },
+
+  // ---- espaço usado no Storage (bytes) ----
+  async espaco() {
+    const s = await carregar(), u = await eu();
+    let total = 0;
+    for (const pasta of ['audio', 'capas']) {
+      let offset = 0;
+      for (;;) {
+        const lista = ok(await s.storage.from(BALDE).list(`${u.id}/${pasta}`, { limit: 1000, offset }));
+        lista.forEach(o => { total += (o.metadata && o.metadata.size) || 0; });
+        if (lista.length < 1000) break;
+        offset += 1000;
+      }
+    }
+    return total;
+  },
+
   // ---- livro de visitas (público) ----
   async recados() {
     const s = await carregar();
