@@ -1,0 +1,19 @@
+# Robô da Vitrola 98: acessa o Supabase uma vez por dia para o projeto grátis não pausar.
+# A chave abaixo é a "publishable", que já fica pública no site (js/config.js).
+name: Manter o Supabase acordado
+
+on:
+  schedule:
+    - cron: '17 12 * * *'   # todo dia às 09:17 de Brasília
+  workflow_dispatch:         # botão "Run workflow" para rodar na hora
+
+jobs:
+  acordar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ler o livro de visitas
+        run: |
+          curl -fsS "https://ltaskfrgfocpegvdulmu.supabase.co/rest/v1/recados?select=id&limit=1" \
+            -H "apikey: sb_publishable_vzsO3hyS805wuHMVI7N0YQ_kKwGfmZJ"
+          echo
+          echo "Supabase acordado em $(date)"
